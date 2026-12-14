@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState, type ReactNode } from "react";
-import { Alert, Box, Chip, Collapse, Dialog, IconButton, Link, Stack, Typography } from "@mui/material";
+import { Alert, Box, Collapse, Dialog, IconButton, Link, Stack, Typography } from "@mui/material";
 
 export type ShotSpec = {
   src: string;
@@ -250,7 +250,16 @@ export function DummyNote() {
     <Alert
       severity="info"
       variant="outlined"
-      sx={{ mt: 2.25, borderRadius: 2.5, "& .MuiAlert-message": { fontSize: 14, lineHeight: 1.8 } }}
+      // MUI の青ではなく、サイトの配色（線は罫線の色、アイコンだけ差し色）に合わせる
+      sx={{
+        mt: 2.25,
+        borderRadius: 2,
+        borderColor: "divider",
+        bgcolor: "background.paper",
+        color: "text.primary",
+        "& .MuiAlert-icon": { color: "primary.main" },
+        "& .MuiAlert-message": { fontSize: 14, lineHeight: 1.8 },
+      }}
     >
       <Box component="strong" sx={{ display: "block", mb: 0.25 }}>
         画像の中のデータは、すべてダミーデータです
@@ -487,36 +496,11 @@ export function Eyebrow({ children }: { children: ReactNode }) {
   );
 }
 
-/** 外部リンクを丸いチップで並べる */
-export function LinkChips({ links }: { links: [string, string][] }) {
-  return (
-    <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1 }}>
-      {links.map(([href, label]) => (
-        <Chip key={href} component="a" href={href} label={label} clickable variant="outlined" size="small" />
-      ))}
-    </Stack>
-  );
-}
-
-/** 時期の見出し（右に罫線が伸びる） */
-export function Period({ children }: { children: ReactNode }) {
-  return (
-    <Typography
-      sx={{
-        mt: 4.5,
-        mb: 1.75,
-        fontSize: 14,
-        fontWeight: 700,
-        color: "primary.main",
-        display: "flex",
-        alignItems: "center",
-        gap: 1.5,
-        "&::after": { content: '""', flex: 1, height: "1px", bgcolor: "divider" },
-      }}
-    >
-      {children}
-    </Typography>
-  );
-}
+/**
+ * 外部のサイトへのリンクだけ、別のタブで開く。見に来た人が、記事やアプリを見たあとにこのページへ戻ってこられるように。
+ * サイトの中のリンク（work.html や #about）とメールのリンクは、今のタブのまま。
+ */
+export const NEW_TAB = { target: "_blank", rel: "noopener noreferrer" } as const;
+export const ext = (href: string) => (/^https?:\/\//.test(href) ? NEW_TAB : {});
 
 export { Link };

@@ -18,7 +18,7 @@ const INDENT = { xs: "32px", md: "44px" };
 
 function Back() {
   return (
-    <Link href="./#work" underline="none" sx={{ fontSize: 14 }}>
+    <Link href="./#company" underline="none" sx={{ fontSize: 14 }}>
       ← トップに戻る
     </Link>
   );

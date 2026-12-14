@@ -16,7 +16,7 @@ npm run dev
 ## 写真の置き場所
 
 - `public/assets/work/` … 社内システムの画面（ダミーデータ）
-- `public/assets/other/` … そのほかに作ったもの
 - `public/assets/rmemo/` … Rmemo
+- `public/assets/pinnote/` … PINNOTE（紹介ページの画像を使っています）
 
 ファイル名は `src/content/work.tsx` と `src/pages/Home.tsx` に書いてある名前に合わせます。まだ置いていない写真は、点線の枠にファイル名が出ます。
