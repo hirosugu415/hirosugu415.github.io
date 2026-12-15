@@ -5,10 +5,11 @@ export const DISPLAY = '"Space Grotesk", "Noto Sans JP", sans-serif';
 /** 小さなラベル（番号、時期など）に使う等幅の書体 */
 export const MONO = '"JetBrains Mono", "Cascadia Code", Consolas, "Noto Sans JP", monospace';
 
-// 生成りの紙に黒いインク、差し色は朱色1色だけ。OS の設定に合わせてライト・ダークが切り替わる。
+// 生成りの紙に黒いインク、差し色は朱色1色だけ。ヘッダーのスイッチでライト・ダークを切り替える（最初はダーク）。
 // MUI の青や大きな角丸をやめて、写真や画面がいちばん目立つように、まわりは静かにしている。
 export const theme = createTheme({
-  cssVariables: { colorSchemeSelector: "media" },
+  cssVariables: { colorSchemeSelector: "class" },
+  defaultColorScheme: "dark",
   colorSchemes: {
     light: {
       palette: {

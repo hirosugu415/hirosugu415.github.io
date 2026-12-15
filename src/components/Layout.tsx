@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { AppBar, Box, Container, CssBaseline, IconButton, Link, Menu, MenuItem, Stack, ThemeProvider, Toolbar, Typography } from "@mui/material";
 import { DISPLAY, MONO, theme } from "../theme";
 import { ext } from "./parts";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 // "#about" のようなページ内リンクは、トップページ上のセクションを指す。work.html からは "./#about" のようにトップへ戻る。
 const NAV = [
@@ -33,7 +34,7 @@ export function Layout({ children, onTop, wide }: { children: ReactNode; onTop: 
   const navHref = (href: string) => (href.startsWith("#") ? `${base}${href}` : href);
   const [menuAnchor, setMenuAnchor] = useState<HTMLElement | null>(null);
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider theme={theme} defaultMode="dark">
       <CssBaseline />
       {/* PC では文字も画像も余白も、全部を均等にひとまわり大きくする。
           見出しは文節で折り返し、行の長さをそろえる（最後の1文字だけが次の行に落ちないように） */}
@@ -67,6 +68,7 @@ export function Layout({ children, onTop, wide }: { children: ReactNode; onTop: 
                 </Link>
               ))}
             </Stack>
+            <ThemeSwitch sx={{ flexShrink: 0, [NARROW]: { ml: "auto" } }} />
             {/* 狭い画面では、右端のボタンからメニューを開く */}
             <IconButton
               aria-label="メニューを開く"
@@ -74,7 +76,7 @@ export function Layout({ children, onTop, wide }: { children: ReactNode; onTop: 
               aria-expanded={menuAnchor ? "true" : undefined}
               onClick={(e) => setMenuAnchor(e.currentTarget)}
               edge="end"
-              sx={{ display: "none", ml: "auto", color: "text.secondary", [NARROW]: { display: "inline-flex" } }}
+              sx={{ display: "none", color: "text.secondary", [NARROW]: { display: "inline-flex" } }}
             >
               <Box component="svg" viewBox="0 0 24 24" sx={{ width: 22, height: 22 }}>
                 <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth={2} strokeLinecap="round" fill="none" />
