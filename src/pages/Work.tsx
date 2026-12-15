@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Box, Chip, Collapse, Link, Stack, Typography } from "@mui/material";
 import { Section } from "../components/Layout";
-import { Carousel, DummyNote, Eyebrow, Meta, Prose, Shot } from "../components/parts";
+import { Carousel, DummyNote, Meta, Prose, Shot } from "../components/parts";
+import { DISPLAY, MONO } from "../theme";
 import { PERIODS, WORK } from "../content/work";
 
 /** タイムラインの学年。学部1年・2年は項目がないので、短い一文だけ置く。 */
@@ -71,7 +72,7 @@ function Sticky({ children }: { children: ReactNode }) {
 
 function Back() {
   return (
-    <Link href="./#company" underline="none" sx={{ fontSize: 14 }}>
+    <Link href="./#company" underline="none" color="textSecondary" sx={{ fontFamily: MONO, fontSize: 13, "&:hover": { color: "primary.main" } }}>
       ← トップに戻る
     </Link>
   );
@@ -241,48 +242,65 @@ export function Work() {
   return (
     <>
       <Section wide first>
-        <Box sx={{ mb: 2.5 }}>
+        <Box sx={{ mb: { xs: 4, md: 6 } }}>
           <Back />
         </Box>
-        <Eyebrow>アルバイト ／ 学部2年の秋〜現在</Eyebrow>
-        <Typography variant="h1" sx={{ fontSize: { xs: "1.6rem", md: "2.2rem" }, fontWeight: 700, lineHeight: 1.35, mb: 2.25 }}>
-          部品を扱う会社の社内システム
-        </Typography>
-        <Meta
-          rows={[
-            ["チーム", "開発者3人"],
-            ["役割", "提案、設計、フロントエンド、バックエンド、インフラ、運用"],
-            ["技術", "React / TypeScript / MUI / Laravel / MySQL / Docker / nginx / php-fpm / GitHub Actions"],
-          ]}
-        />
-        <Box sx={{ maxWidth: 760 }}>
-          <Prose>
-            <p>住所録、部品や実装基板の検索、部品の発注管理、部品収集などができる社内システムです。本番サーバーで運用していて、運用歴は{operationLength()}ほどになります。</p>
-            <p>学部2年の秋に新しいサーバーを作ろうと提案して、社長も乗ってくれたので開発が始まりました。フロントにReact、バックにLaravelを採用して、途中からTypeScriptを取り入れています。主に住所録と部品収集の画面を担当しています。</p>
-            <p>社内では「LARASERVER」と呼んでいます。もともと社内にWindows 7のサーバーがあって、先輩が7とサーバーで「nanaserver」と名付けていたので、それにならって、Laravelとサーバーで名付けました。</p>
-            <p>開発者3人のチームなので、コードを書く以外のことにも携わってきました。ここでは、僕が携わったことをやってきた順に書いています。</p>
-          </Prose>
-          <DummyNote />
+
+        {/* トップの作品と同じく、左に見出しと表、右に説明 */}
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 5fr) minmax(0, 7fr)" }, gap: { xs: 4, md: 8 }, alignItems: "start" }}>
+          <Box>
+            <Typography sx={{ fontFamily: DISPLAY, fontSize: 16, fontWeight: 700, color: "primary.main", mb: 1.5 }}>Internal System</Typography>
+            <Typography sx={{ fontFamily: MONO, fontSize: 12.5, color: "text.secondary", mb: 1.25 }}>アルバイト ／ 学部2年の秋〜現在</Typography>
+            <Typography variant="h1" sx={{ fontFamily: "inherit", fontSize: { xs: "1.9rem", md: "2.6rem" }, fontWeight: 900, lineHeight: 1.35, mb: { xs: 3, md: 4 } }}>
+              部品を扱う会社の社内システム
+            </Typography>
+            <Meta
+              rows={[
+                ["チーム", "開発者3人"],
+                ["役割", "提案、設計、フロントエンド、バックエンド、インフラ、運用"],
+                ["技術", "React / TypeScript / MUI / Laravel / MySQL / Docker / nginx / php-fpm / GitHub Actions"],
+              ]}
+            />
+          </Box>
+          <Box sx={{ maxWidth: "40em" }}>
+            <Prose>
+              <p>住所録、部品や実装基板の検索、部品の発注管理、部品収集などができる社内システムです。本番サーバーで運用していて、運用歴は{operationLength()}ほどになります。</p>
+              <p>学部2年の秋に新しいサーバーを作ろうと提案して、社長も乗ってくれたので開発が始まりました。フロントにReact、バックにLaravelを採用して、途中からTypeScriptを取り入れています。主に住所録と部品収集の画面を担当しています。</p>
+              <p>社内では「LARASERVER」と呼んでいます。もともと社内にWindows 7のサーバーがあって、先輩が7とサーバーで「nanaserver」と名付けていたので、それにならって、Laravelとサーバーで名付けました。</p>
+              <p>開発者3人のチームなので、コードを書く以外のことにも携わってきました。ここでは、僕が携わったことをやってきた順に書いています。</p>
+            </Prose>
+            <DummyNote />
+          </Box>
         </Box>
 
-        {/* 目次 */}
-        <Box component="nav" aria-label="目次" sx={{ mt: 3.5, p: { xs: 2.25, md: 3 }, maxWidth: 760, border: 1, borderColor: "divider", borderRadius: 3, bgcolor: "background.paper" }}>
+        {/* 目次。学年ごとに列を分けて、番号は等幅の数字にする */}
+        <Box
+          component="nav"
+          aria-label="目次"
+          sx={{ mt: { xs: 7, md: 10 }, display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "repeat(3, minmax(0, 1fr))" }, gap: { xs: 4, md: 5 } }}
+        >
           {PERIODS.map((period) => {
             const items = WORK.filter((w) => w.period === period);
-            const start = n + 1;
+            const start = n;
             n += items.length;
             return (
-              <Box key={period} sx={{ "& + &": { mt: 1.75 } }}>
-                <Typography color="textSecondary" sx={{ fontSize: 13, fontWeight: 700, mb: 0.5 }}>
-                  {period}
-                </Typography>
-                <Box component="ol" start={start} sx={{ m: 0, pl: 3.25 }}>
-                  {items.map((w) => (
-                    <li key={w.id}>
-                      <Link href={`#${w.id}`} underline="hover">
-                        {w.title}
+              <Box key={period}>
+                <Typography sx={{ fontFamily: MONO, fontSize: 12.5, color: "text.secondary", mb: 1.25 }}>{period}</Typography>
+                <Box component="ol" sx={{ listStyle: "none", m: 0, p: 0, borderTop: 1, borderColor: "divider" }}>
+                  {items.map((w, i) => (
+                    <Box component="li" key={w.id} sx={{ borderBottom: 1, borderColor: "divider" }}>
+                      <Link
+                        href={`#${w.id}`}
+                        underline="none"
+                        color="textPrimary"
+                        sx={{ display: "flex", gap: 1.5, py: 1.25, fontSize: 14.5, lineHeight: 1.7, "&:hover": { color: "primary.main" } }}
+                      >
+                        <Box component="span" sx={{ fontFamily: MONO, fontSize: 12, color: "text.secondary", pt: "0.25em", flexShrink: 0 }}>
+                          {String(start + i + 1).padStart(2, "0")}
+                        </Box>
+                        <span>{w.title}</span>
                       </Link>
-                    </li>
+                    </Box>
                   ))}
                 </Box>
               </Box>

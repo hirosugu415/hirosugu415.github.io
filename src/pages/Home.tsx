@@ -25,8 +25,8 @@ const TIMELINE: [string, ReactNode][] = [
   ["出身", "鳥取県"],
   ["学部1年", "大阪大学 基礎工学部 化学応用化学科に入学。プログラマーのアルバイトを始める"],
   ["学部2年", <>秋に<To href="work.html">社内システム</To>の作り直しを提案し、<To href="work.html#login">ログイン</To>や<To href="work.html#ui">画面の設計</To>、<To href="work.html#server">本番サーバーの構築</To>を進める</>],
-  ["学部3年", <><To href="work.html#changelog">CI/CD</To>や<To href="work.html#docs">ドキュメント</To>を整え、<To href="work.html#responsive">システム全体をスマホに対応</To>させる</>],
-  ["学部4年", <>TOEIC 800点。大阪大学大学院 情報科学研究科に合格。<To href="#rmemo">Rmemo</To> と <To href="#pinnote">PINNOTE</To> を公開</>],
+  ["学部3年", <><To href="work.html#changelog">CI/CD</To>や<To href="work.html#docs">ドキュメント</To>を整え、<To href="work.html#responsive">システム全体をスマホに対応</To>させる。<To href="#pinnote">PINNOTE</To> を公開</>],
+  ["学部4年", <>TOEIC 800点。大阪大学大学院 情報科学研究科に合格。<To href="#rmemo">Rmemo</To> を公開</>],
   ["2027年4月", "大阪大学大学院 情報科学研究科に進学予定"],
 ];
 
@@ -426,7 +426,7 @@ export function Home() {
             <Devices />
           }
         >
-          <Label>個人開発 ／ 2026年12月 公開</Label>
+          <Label>個人開発 ／ 2025年8月 公開</Label>
           <FeatureTitle href={PINNOTE_SITE}>PINNOTE</FeatureTitle>
           <Typography sx={{ fontSize: { xs: "1.05rem", md: "1.2rem" }, fontWeight: 700, lineHeight: 1.7, mb: 2 }}>
             写真を撮った場所に残していく、地図のSNS。

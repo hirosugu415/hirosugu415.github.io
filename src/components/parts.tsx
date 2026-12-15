@@ -1,5 +1,6 @@
 import { Fragment, useRef, useState, type ReactNode } from "react";
-import { Alert, Box, Collapse, Dialog, IconButton, Link, Stack, Typography } from "@mui/material";
+import { Box, Collapse, Dialog, IconButton, Link, Stack, Typography } from "@mui/material";
+import { MONO } from "../theme";
 
 export type ShotSpec = {
   src: string;
@@ -244,28 +245,15 @@ export function Carousel({ shots }: { shots: ShotSpec[] }) {
   );
 }
 
-/** 社内システムの画像について、データがすべてダミーであることを目立たせて断る */
+/** 社内システムの画像について、データがすべてダミーであることを断る。左に差し色の線を引いて目に留まるようにする */
 export function DummyNote() {
   return (
-    <Alert
-      severity="info"
-      variant="outlined"
-      // MUI の青ではなく、サイトの配色（線は罫線の色、アイコンだけ差し色）に合わせる
-      sx={{
-        mt: 2.25,
-        borderRadius: 2,
-        borderColor: "divider",
-        bgcolor: "background.paper",
-        color: "text.primary",
-        "& .MuiAlert-icon": { color: "primary.main" },
-        "& .MuiAlert-message": { fontSize: 14, lineHeight: 1.8 },
-      }}
-    >
-      <Box component="strong" sx={{ display: "block", mb: 0.25 }}>
-        画像の中のデータは、すべてダミーデータです
-      </Box>
-      画像に出てくる会社名、人の名前、住所、電話番号、メールアドレスなどは、すべてダミーで、実在のものではありません。社内のシステムなので、画面も一部分だけをお見せしています。見せられない部分は黒く塗っています。
-    </Alert>
+    <Box sx={{ mt: 3.5, pl: 2, borderLeft: 2, borderColor: "primary.main" }}>
+      <Typography sx={{ fontSize: 14, fontWeight: 700 }}>画像の中のデータは、すべてダミーデータです</Typography>
+      <Typography sx={{ mt: 0.5, fontSize: 13.5, lineHeight: 1.8, color: "text.secondary" }}>
+        画像に出てくる会社名、人の名前、住所、電話番号、メールアドレスなどは、すべてダミーで、実在のものではありません。社内のシステムなので、画面も一部分だけをお見せしています。見せられない部分は黒く塗っています。
+      </Typography>
+    </Box>
   );
 }
 
@@ -475,26 +463,24 @@ export function Prose({ children }: { children: ReactNode }) {
   );
 }
 
-/** 「技術」「役割」などの見出しつきの行 */
+/** 「技術」「役割」などの見出しつきの行。トップの経歴と同じ、罫線だけの表 */
 export function Meta({ rows }: { rows: [string, ReactNode][] }) {
   return (
-    <Box component="dl" sx={{ m: 0, mb: 2.25, display: "grid", gap: 0.75, fontSize: 14 }}>
+    <Box component="dl" sx={{ m: 0, borderTop: 1, borderColor: "divider" }}>
       {rows.map(([k, v]) => (
-        <Box key={k} sx={{ display: "grid", gridTemplateColumns: "4.5em minmax(0, 1fr)", gap: 1.5 }}>
-          <Box component="dt" sx={{ color: "text.secondary" }}>{k}</Box>
-          <Box component="dd" sx={{ m: 0 }}>{v}</Box>
+        <Box key={k} sx={{ display: "grid", gridTemplateColumns: "5em minmax(0, 1fr)", gap: 2, py: 1.25, borderBottom: 1, borderColor: "divider" }}>
+          <Box component="dt" sx={{ fontFamily: MONO, fontSize: 12.5, color: "text.secondary", pt: "0.2em" }}>
+            {k}
+          </Box>
+          <Box component="dd" sx={{ m: 0, fontSize: 14.5, lineHeight: 1.75 }}>
+            {v}
+          </Box>
         </Box>
       ))}
     </Box>
   );
 }
 
-/** 小さな見出しの上の、青い一行 */
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return (
-    <Typography sx={{ fontSize: 13, fontWeight: 600, color: "primary.main", mb: 0.5 }}>{children}</Typography>
-  );
-}
 
 /**
  * 外部のサイトへのリンクだけ、別のタブで開く。見に来た人が、記事やアプリを見たあとにこのページへ戻ってこられるように。
