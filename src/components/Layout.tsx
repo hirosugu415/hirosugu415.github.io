@@ -51,8 +51,7 @@ export function Layout({ children, onTop, wide }: { children: ReactNode; onTop: 
       >
         <Container maxWidth={wide ? false : "lg"} sx={{ maxWidth: wide ? WIDE : undefined }}>
           <Toolbar disableGutters variant="dense" sx={{ minHeight: 56, gap: 2 }}>
-            <Link href={onTop ? "#" : "./"} underline="none" color="textPrimary" sx={{ display: "inline-flex", alignItems: "center", gap: 1, fontFamily: DISPLAY, fontWeight: 700, fontSize: 19, letterSpacing: "-0.02em" }}>
-              <Box component="span" sx={{ width: 10, height: 10, borderRadius: "50%", bgcolor: "primary.main" }} />
+            <Link href={onTop ? "#" : "./"} underline="none" color="textPrimary" sx={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 19, letterSpacing: "-0.02em" }}>
               Kanamori Hirosugu
             </Link>
             <Stack direction="row" spacing={3} sx={{ ml: "auto", [NARROW]: { display: "none" } }}>

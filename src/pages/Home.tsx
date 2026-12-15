@@ -10,6 +10,7 @@ import { DISPLAY, MONO } from "../theme";
 /** 紹介ページ。タイトル・画像・ボタンのどれを押しても、ここへ飛ぶ */
 const PINNOTE_SITE = "https://pinnote-2zw.pages.dev";
 const RMEMO_SITE = "https://hirosugu415.github.io/Rmemo/";
+const HIBIKI_SITE = "https://hirosugu415.github.io/hibiki/";
 
 /** 経歴の中の、社内システムの詳細ページやトップの項目へのリンク */
 function To({ href, children }: { href: string; children: ReactNode }) {
@@ -150,11 +151,12 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const AUTOPLAY_MS = 4000;
 
 /**
- * 社内システムでやったことを、写真とタイトルの組で1枚ずつ見せる（新しい順）。
+ * 社内システムでやったことを、写真・タイトル・使った技術の組で1枚ずつ見せる（やってきた順。学部2年から）。
  * 4秒ごとに自動で次へ送る。横にスワイプするか、右下の矢印でも送れる。1枚押すと work.html のその項目へ飛ぶ。
  */
 function WorkSlides() {
-  const items = [...WORK].reverse();
+  // 画像のない項目（本番サーバーの構築など）は、スライドには出さず詳細ページだけで見せる
+  const items = WORK.filter((w) => w.shots);
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   /** マウスを乗せている・触っている・キーボードで選んでいる間は、自動で送らない */
@@ -253,6 +255,8 @@ function WorkSlides() {
               <Typography className="slide-title" sx={{ fontSize: { xs: 15, md: 17 }, fontWeight: 700, lineHeight: 1.6, mt: 0.25, transition: "color .2s" }}>
                 {w.title}
               </Typography>
+              {/* この項目で使った技術。写真と一緒に流れるので、どの技術がどの項目のものかがわかる */}
+              <Typography sx={{ fontFamily: MONO, fontSize: 12, color: "text.secondary", mt: 0.75 }}>{w.tags.join("  ·  ")}</Typography>
             </Link>
           );
         })}
@@ -331,6 +335,12 @@ export function Home() {
           <Typography sx={{ fontFamily: DISPLAY, fontSize: { xs: 15, md: 17 }, fontWeight: 500, color: "rgba(255,255,255,.7)", mt: 1, letterSpacing: "0.02em" }}>
             Kanamori Hirosugu
           </Typography>
+          {/* 肩書。化学から情報へ移ることを、矢印で一行に */}
+          <Typography sx={{ mt: { xs: 2.5, md: 3 }, fontSize: { xs: 13.5, md: 15 }, color: "rgba(255,255,255,.85)", lineHeight: 1.8 }}>
+            大阪大学 化学応用化学科 4年
+            <Box component="span" sx={{ mx: 1 }}>→</Box>
+            <Box component="span" sx={{ display: "inline-block" }}>2027年4月 情報科学研究科</Box>
+          </Typography>
           <Box
             component="a"
             href="#about"
@@ -366,12 +376,6 @@ export function Home() {
           />
           <Box>
             <Box sx={{ maxWidth: "40em" }}>
-              <Typography component="p" className="phrase" sx={{ fontSize: { xs: "1.5rem", md: "2rem" }, fontWeight: 700, lineHeight: 1.5 }}>
-                化学科から、情報科学研究科へ。
-              </Typography>
-              <Typography sx={{ mt: 1, mb: { xs: 3.5, md: 4.5 }, fontSize: { xs: "1rem", md: "1.1rem" }, color: "text.secondary" }}>
-                社内システムを3年間開発し、個人では地図のSNSとメモアプリを公開しました。
-              </Typography>
               <Prose>
                 <p>大阪大学 基礎工学部 化学応用化学科の4年生です。2027年4月から、大阪大学大学院 情報科学研究科に進学します。</p>
                 <p>大学では化学を専攻していて、研究では Python で機械学習力場を使ったシミュレーションをしています。その一方で、1年生のときからプログラマーのアルバイトを続け、部品を扱う会社の社内システムを3人のチームで開発・運用してきました。情報系の授業は一度も受けていませんが、大学院は独学で受験して、308人中35位で合格しました。</p>
@@ -506,51 +510,43 @@ export function Home() {
         </Feature>
 
         {/* ---------- 実験（Hibiki） ---------- */}
-        {/* 作品ではなく実験として、小さく載せる。アプリのコードはエージェントが書いたもので、自分が作ったのは仕組み */}
-        <Box
+        {/* 作品ではなく実験として載せる。アプリのコードはエージェントが書いたもので、自分が作ったのは仕組み */}
+        <Feature
           id="experiment"
-          sx={{
-            mt: { xs: 10, md: 14 },
-            pt: { xs: 5, md: 6 },
-            borderTop: 1,
-            borderColor: "divider",
-            display: "grid",
-            gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 5fr) minmax(0, 7fr)" },
-            gap: { xs: 2.5, md: 7 },
-            scrollMarginTop: 80,
-          }}
+          no="Experiment"
+          reverse
+          media={
+            <Link href={HIBIKI_SITE} {...NEW_TAB} aria-label="響（Hibiki）を開く" sx={{ display: "block" }}>
+              <Box component="img" src="assets/hibiki/screen.jpg" alt="響（Hibiki）の画面。暗い水面に石が浮かび、下に「凪・夜・暁」の切り替えがある" sx={{ ...frame, aspectRatio: "1053 / 852" }} />
+            </Link>
+          }
         >
-          <Box>
-            <Typography sx={{ fontFamily: DISPLAY, fontSize: { xs: 15, md: 16 }, fontWeight: 700, color: "primary.main", mb: 1.5 }}>Experiment</Typography>
-            <Label>個人の実験 ／ 2026年11月</Label>
-            <Typography variant="h3" sx={{ fontFamily: "inherit", fontSize: { xs: "1.35rem", md: "1.6rem" }, fontWeight: 900, lineHeight: 1.45 }}>
-              2体の Claude エージェントで、アプリを自動で育てる
-            </Typography>
-          </Box>
-          <Box>
-            <Prose>
-              <p>Claude Code を2体（作業役と司令塔）交代で動かし、人間が仕様を渡さずに Web アプリを100サイクル育てる仕組みを作りました。約36時間・338コミットの実験の流れと、評価が頭打ちになった理由を記事にまとめています。</p>
-            </Prose>
-            <Typography sx={{ mt: 1.5, fontSize: 13.5, color: "text.secondary", lineHeight: 1.8 }}>
-              できあがった「響（Hibiki）」のコードはエージェントが書いたものです。僕が作ったのは、2体を動かす仕組みとプロンプトです。
-            </Typography>
-            <TechLine items={["Claude Code", "Node.js", "Playwright", "Vite"]} />
-            <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1, mt: 2.5 }}>
-              <Button href="https://zenn.dev/hiro_tech415/articles/7a797db27c54e4" {...NEW_TAB} variant="contained">
-                Zenn の記事 →
-              </Button>
-              <Button href="https://hirosugu415.github.io/hibiki/" {...NEW_TAB} variant="outlined">
-                響を開く
-              </Button>
-              <Button href="https://hirosugu415.github.io/hibiki/timelapse/" {...NEW_TAB} variant="outlined">
-                制作過程
-              </Button>
-              <Button href="https://github.com/hirosugu415/hibiki" {...NEW_TAB} variant="outlined">
-                GitHub
-              </Button>
-            </Stack>
-          </Box>
-        </Box>
+          <Label>個人の実験 ／ 2026年11月</Label>
+          <FeatureTitle href={HIBIKI_SITE} jp>
+            2体の Claude エージェントで、アプリを自動で育てる
+          </FeatureTitle>
+          <Prose>
+            <p>Claude Code を2体（作業役と司令塔）交代で動かし、人間が仕様を渡さずに Web アプリを100サイクル育てる仕組みを作りました。約36時間・338コミットの実験の流れと、評価が頭打ちになった理由を記事にまとめています。</p>
+          </Prose>
+          <Typography sx={{ mt: 1.5, fontSize: 13.5, color: "text.secondary", lineHeight: 1.8 }}>
+            できあがった「響（Hibiki）」のコードはエージェントが書いたものです。僕が作ったのは、2体を動かす仕組みとプロンプトです。
+          </Typography>
+          <TechLine items={["Claude Code", "Node.js", "Playwright", "Vite"]} />
+          <Stack direction="row" sx={{ flexWrap: "wrap", gap: 1, mt: 3 }}>
+            <Button href="https://zenn.dev/hiro_tech415/articles/7a797db27c54e4" {...NEW_TAB} variant="contained">
+              Zenn の記事 →
+            </Button>
+            <Button href={HIBIKI_SITE} {...NEW_TAB} variant="outlined">
+              響を開く
+            </Button>
+            <Button href={`${HIBIKI_SITE}timelapse/`} {...NEW_TAB} variant="outlined">
+              制作過程
+            </Button>
+            <Button href="https://github.com/hirosugu415/hibiki" {...NEW_TAB} variant="outlined">
+              GitHub
+            </Button>
+          </Stack>
+        </Feature>
       </Section>
 
       {/* ============ Writing ============ */}
@@ -563,7 +559,7 @@ export function Home() {
 
       {/* ============ Contact ============ */}
       <Section id="contact" index="04" title="Contact">
-        <Typography sx={{ color: "text.secondary", mb: 3 }}>研究のことや、インターン・開発のお話など、お気軽にご連絡ください。</Typography>
+        <Typography sx={{ color: "text.secondary", mb: 3 }}>何かあれば、お気軽にご連絡ください。</Typography>
         <Link
           href={`mailto:${MAIL}`}
           underline="none"
