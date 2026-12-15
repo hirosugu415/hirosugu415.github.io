@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Box, Chip, Collapse, Link, Stack, Typography } from "@mui/material";
 import { Section } from "../components/Layout";
 import { Carousel, DummyNote, Eyebrow, Meta, Prose, Shot } from "../components/parts";
@@ -15,6 +15,59 @@ const YEARS = [
 /** タイムラインの縦線の位置（左端からの距離）と、本文の字下げ */
 const LINE_X = 7;
 const INDENT = { xs: "32px", md: "44px" };
+
+/** 本番サーバーで運用を始めた月（2024年10月） */
+const OPERATION_START = new Date(2024, 9, 1);
+
+/**
+ * 運用を始めてから、ページを開いた日までの長さを、半年きざみに丸めて言葉にする。
+ * 例：2.25年未満なら「2年」、2.25年以上 2.75年未満なら「2年と半年」、2.75年以上なら「3年」。
+ */
+export function operationLength(now = new Date()) {
+  const years = (now.getTime() - OPERATION_START.getTime()) / (365.25 * 24 * 60 * 60 * 1000);
+  // 半年が何回ぶんかを、四捨五入で数える
+  const halves = Math.round(years * 2);
+  const whole = Math.floor(halves / 2);
+  const half = halves % 2 === 1;
+  if (whole === 0) return "半年";
+  return half ? `${whole}年と半年` : `${whole}年`;
+}
+
+/** スクロールについてくる列の、ヘッダーの下からの位置 */
+const STICKY_TOP = 80;
+
+/**
+ * PC で、右の写真の列をスクロールについてこさせる。
+ * 列が画面に収まるときは上に止める。収まらないとき（写真が何枚もあるとき）は、列の一番下まで
+ * 見えたところで止める（上に止めると、下の写真がずっと見えないままになるため）。
+ */
+function Sticky({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [top, setTop] = useState(STICKY_TOP);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const update = () => {
+      // PC では body を 1.1 倍にしているので、画面の高さをその単位に割り戻してから比べる
+      const zoom = parseFloat(getComputedStyle(document.body).zoom) || 1;
+      setTop(Math.min(STICKY_TOP, innerHeight / zoom - el.offsetHeight - 24));
+    };
+    update();
+    // 写真が読み込まれて高さが変わったときにも計算し直す
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    addEventListener("resize", update);
+    return () => {
+      observer.disconnect();
+      removeEventListener("resize", update);
+    };
+  }, []);
+  return (
+    <Box ref={ref} sx={{ position: { md: "sticky" }, top: { md: top } }}>
+      {children}
+    </Box>
+  );
+}
 
 function Back() {
   return (
@@ -204,7 +257,7 @@ export function Work() {
         />
         <Box sx={{ maxWidth: 760 }}>
           <Prose>
-            <p>住所録、部品や実装基板の検索、部品の発注管理、部品収集などができる社内システムです。本番サーバーで運用していて、運用歴はそろそろ2年になります。</p>
+            <p>住所録、部品や実装基板の検索、部品の発注管理、部品収集などができる社内システムです。本番サーバーで運用していて、運用歴は{operationLength()}ほどになります。</p>
             <p>学部2年の秋に新しいサーバーを作ろうと提案して、社長も乗ってくれたので開発が始まりました。フロントにReact、バックにLaravelを採用して、途中からTypeScriptを取り入れています。主に住所録と部品収集の画面を担当しています。</p>
             <p>社内では「LARASERVER」と呼んでいます。もともと社内にWindows 7のサーバーがあって、先輩が7とサーバーで「nanaserver」と名付けていたので、それにならって、Laravelとサーバーで名付けました。</p>
             <p>開発者3人のチームなので、コードを書く以外のことにも携わってきました。ここでは、僕が携わったことをやってきた順に書いています。</p>
@@ -329,9 +382,15 @@ export function Work() {
                         <Typography sx={{ fontWeight: 700, fontSize: "1.05rem", lineHeight: 1.75, mb: 2 }}>{w.lead}</Typography>
                         <Prose>{w.body}</Prose>
                       </Box>
+                      {/* 写真の列は本文の行と同じ高さまで伸ばし、その中でスクロールについてこさせる
+                          （伸ばさないと、下の「結果」や図の行まで写真が下りてきて重なる） */}
                       {w.shots && (
-                        <Box sx={{ display: "grid", gap: 2.5 }}>
-                          {w.carousel ? <Carousel shots={w.shots} /> : w.shots.map((s) => <Shot key={s.src} shot={s} />)}
+                        <Box sx={{ alignSelf: { md: "stretch" } }}>
+                          <Sticky>
+                            <Box sx={{ display: "grid", gap: 2.5 }}>
+                              {w.carousel ? <Carousel shots={w.shots} /> : w.shots.map((s) => <Shot key={s.src} shot={s} />)}
+                            </Box>
+                          </Sticky>
                         </Box>
                       )}
 
