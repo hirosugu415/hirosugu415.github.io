@@ -39,7 +39,7 @@ const SKILLS: [string, string[]][] = [
 const ZENN: [string, string][] = [
   ["https://zenn.dev/hiro_tech415/articles/7a797db27c54e4", "2体のClaudeエージェントで完全自動アプリ生成ハーネスを作成し、100サイクル分実験してみた"],
   ["https://zenn.dev/hiro_tech415/articles/bcda76ce48accf", "メモ帳を毎日使っていた僕が、保存のいらないメモアプリをRustで作ってMicrosoft Storeに出すまで"],
-  ["https://zenn.dev/hiro_tech415/articles/9c8b10bb0e71ec", "Rust公式リファレンスは怖くない！「型サーフィン」でVec<String> に辿り着くまでの記録"],
+  ["https://zenn.dev/hiro_tech415/articles/9c8b10bb0e71ec", "【Rust公式リファレンスの読み方】read_dir関数からVec<String> に辿り着くまで"],
   ["https://zenn.dev/hiro_tech415/articles/dcbfb4e92a083d", "Rustでlsコマンドを自作してみた：Rust特有の型に悩まされた話"],
   ["https://zenn.dev/hiro_tech415/articles/1dc0e7ce1a7cd0", "大学生がHHKBを購入！有線接続の罠とおすすめキーマップ設定"],
 ];
@@ -47,7 +47,7 @@ const ZENN: [string, string][] = [
 const NOTE: [string, string][] = [
   ["https://note.com/hirosugu/n/nc6c636e0bc71", "①化学科から情報科学研究科へ｜阪大情報科学研究科 外部合格記"],
   ["https://note.com/hirosugu/n/n698f760358f8", "②不安だったから、動くしかなかった｜阪大情報科学研究科 外部合格記"],
-  ["https://note.com/hirosugu/n/n4a7cb4d45715", "【リーディング編】2週間でTOEIC710→800｜イメージで英語を「見る」TOEIC勉強法"],
+  ["https://note.com/hirosugu/n/n4a7cb4d45715", "【リーディング編】イメージで英語を「見る」TOEIC勉強法"],
   ["https://note.com/hirosugu/n/n6df19532cd12", "【リスニング編】ヤマカンで解いていた僕が、TOEICリスニング8割で安定するまで"],
 ];
 
